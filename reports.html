@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports · C3 Network Monitor</title>
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="reports" class="min-h-screen bg-slate-950 text-slate-200 antialiased">
+
+  <!-- Mobile overlay (shown when the sidebar is open) -->
+  <div id="sidebarOverlay" class="fixed inset-0 z-30 bg-slate-950/70 backdrop-blur-sm hidden lg:hidden"></div>
+
+  <!-- ================= Sidebar ================= -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-slate-900 border-r border-slate-800 flex flex-col">
+    <!-- Brand -->
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-800">
+      <span class="w-10 h-10 shrink-0 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-lg">
+        <i class="fa-solid fa-satellite-dish"></i>
+      </span>
+      <span>
+        <span class="block font-bold text-white leading-tight">C3 NetMonitor</span>
+        <span class="block text-[11px] text-slate-500">Device Monitoring System</span>
+      </span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-gauge-high w-5 text-center"></i> Dashboard
+      </a>
+      <a href="add-device.html" data-requires="manage-devices" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-circle-plus w-5 text-center"></i> Add Device
+      </a>
+      <a href="devices.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-table-list w-5 text-center"></i> Device List
+      </a>
+      <a href="alerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-triangle-exclamation w-5 text-center"></i> Alerts
+      </a>
+      <a href="reports.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+        <i class="fa-solid fa-file-lines w-5 text-center"></i> Reports
+      </a>
+      <a href="users.html" data-requires="manage-users" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-users-gear w-5 text-center"></i> User Management
+      </a>
+    </nav>
+
+    <!-- Sidebar footer -->
+    <div class="px-5 py-4 border-t border-slate-800 text-[11px] text-slate-600 leading-relaxed">
+      <p><span class="text-slate-400 font-semibold">Team C3</span> · University Project</p>
+      <p class="mt-0.5">Frontend-only demo · simulated monitoring</p>
+    </div>
+  </aside>
+
+  <!-- ================= Main ================= -->
+  <main class="lg:pl-64">
+    <header class="sticky top-0 z-20 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+      <div class="flex items-center gap-3 px-4 sm:px-6 py-4">
+        <button id="sidebarToggle" class="lg:hidden w-9 h-9 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors" aria-label="Open navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-white">Reports</h1>
+          <p class="text-xs text-slate-500">Generate monitoring reports from current data</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-4 sm:p-6 space-y-6">
+      <section class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden fade-in">
+        <!-- Toolbar (hidden when printing) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-slate-800 no-print">
+          <div>
+            <h2 class="font-semibold text-white">Network Monitoring Report</h2>
+            <p class="text-xs text-slate-500 mt-0.5" id="rGenerated">Generated: —</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="reportRefreshBtn" type="button" class="btn btn-ghost"><i class="fa-solid fa-arrows-rotate"></i> Regenerate</button>
+            <button id="csvBtn" type="button" class="btn btn-ghost"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
+            <button id="printBtn" type="button" class="btn btn-primary"><i class="fa-solid fa-print"></i> Print Report</button>
+          </div>
+        </div>
+
+        <!-- Executive summary -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-x divide-slate-800 border-b border-slate-800">
+          <div class="p-5">
+            <p class="text-xs uppercase tracking-wider text-slate-500">Total Devices</p>
+            <p class="text-2xl font-bold text-white mt-1" id="rTotal">0</p>
+          </div>
+          <div class="p-5">
+            <p class="text-xs uppercase tracking-wider text-slate-500">Online</p>
+            <p class="text-2xl font-bold text-emerald-400 mt-1" id="rOnline">0</p>
+          </div>
+          <div class="p-5">
+            <p class="text-xs uppercase tracking-wider text-slate-500">Offline</p>
+            <p class="text-2xl font-bold text-red-400 mt-1" id="rOffline">0</p>
+          </div>
+          <div class="p-5">
+            <p class="text-xs uppercase tracking-wider text-slate-500">Avg Latency</p>
+            <p class="text-2xl font-bold text-amber-400 mt-1" id="rAvg">—</p>
+          </div>
+        </div>
+
+        <!-- Device status table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left min-w-[880px]">
+            <thead class="text-xs uppercase tracking-wider text-slate-400 bg-slate-950/60">
+              <tr>
+                <th class="px-5 py-3 font-semibold">Device Name</th>
+                <th class="px-5 py-3 font-semibold">IP Address</th>
+                <th class="px-5 py-3 font-semibold">Device Type</th>
+                <th class="px-5 py-3 font-semibold">Status</th>
+                <th class="px-5 py-3 font-semibold">Uptime</th>
+                <th class="px-5 py-3 font-semibold">Latency</th>
+                <th class="px-5 py-3 font-semibold">CPU</th>
+                <th class="px-5 py-3 font-semibold">Memory</th>
+              </tr>
+            </thead>
+            <tbody id="reportTableBody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <p class="px-5 py-3 border-t border-slate-800 text-[11px] text-slate-600">
+          <i class="fa-solid fa-circle-info mr-1"></i> Report contains simulated monitoring data only. SNMP credentials are intentionally excluded from reports.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/monitoring.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

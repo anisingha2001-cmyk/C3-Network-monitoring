@@ -1,0 +1,426 @@
+/* ============================================================
+   C3 – Simple Network Device Monitoring System
+   Custom components. Layout & spacing are handled by Tailwind.
+   Color palette follows Tailwind's slate / cyan / emerald / red.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------------------------- Buttons ---------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: #06b6d2; /* cyan-500 */
+  color: #083344;      /* cyan-950 */
+}
+
+.btn-primary:hover {
+  background: #22d3ee; /* cyan-400 */
+}
+
+.btn-ghost {
+  background: #1e293b; /* slate-800 */
+  color: #e2e8f0;      /* slate-200 */
+  border-color: #334155; /* slate-700 */
+}
+
+.btn-ghost:hover {
+  background: #334155; /* slate-700 */
+  color: #ffffff;
+}
+
+.btn-danger {
+  background: #dc2626; /* red-600 */
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background: #ef4444; /* red-500 */
+}
+
+.btn-sm {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.78rem;
+}
+
+/* ------------------------- Form controls ------------------------- */
+
+.input {
+  width: 100%;
+  background: #020617;   /* slate-950 */
+  border: 1px solid #334155; /* slate-700 */
+  border-radius: 0.5rem;
+  color: #e2e8f0;         /* slate-200 */
+  font-size: 0.875rem;
+  padding: 0.6rem 0.85rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input::placeholder {
+  color: #64748b; /* slate-500 */
+}
+
+.input:focus {
+  border-color: #06b6d2; /* cyan-500 */
+  box-shadow: 0 0 0 3px rgb(6 182 210 / 0.18);
+}
+
+.input.invalid {
+  border-color: #ef4444; /* red-500 */
+}
+
+.error-msg {
+  display: none;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: #f87171; /* red-400 */
+}
+
+.error-msg.show {
+  display: block;
+}
+
+/* ------------------------- Status badges ------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+}
+
+.badge-online {
+  background: rgb(16 185 129 / 0.12);
+  color: #34d399;           /* emerald-400 */
+  border-color: rgb(16 185 129 / 0.35);
+}
+
+.badge-offline {
+  background: rgb(239 68 68 / 0.12);
+  color: #f87171;           /* red-400 */
+  border-color: rgb(239 68 68 / 0.35);
+}
+
+.dot {
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+}
+
+/* SNMP community chip (Device List page) */
+.snmp-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  background: rgb(6 182 210 / 0.08);
+  border: 1px solid rgb(6 182 210 / 0.25);
+  color: #67e8f9;           /* cyan-300 */
+  border-radius: 0.375rem;
+  padding: 0.2rem 0.5rem;
+}
+
+/* --------------------------- Animations -------------------------- */
+
+.fade-in {
+  animation: fadeIn 0.35s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+tr.flash {
+  animation: rowFlash 0.9s ease;
+}
+
+@keyframes rowFlash {
+  0%   { background: rgb(6 182 210 / 0.12); }
+  100% { background: transparent; }
+}
+
+/* --------------------------- Scrollbar --------------------------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a; /* slate-900 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155; /* slate-700 */
+  border-radius: 8px;
+  border: 2px solid #0f172a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569; /* slate-600 */
+}
+
+/* ----------------------- Force hidden utility ---------------------- */
+.is-hidden {
+  display: none !important;
+}
+
+/* --------------------- Notifications (topbar) --------------------- */
+.notif-badge {
+  position: absolute;
+  top: -0.375rem;
+  right: -0.375rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: 9999px;
+  background: #ef4444; /* red-500 */
+  color: #ffffff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  transition: background-color 0.15s ease;
+}
+
+.notif-item:hover {
+  background: rgb(30 41 59 / 0.6);
+}
+
+.notif-item.unread {
+  background: rgb(6 182 210 / 0.05);
+}
+
+.notif-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.notif-icon.offline { background: rgb(239 68 68 / 0.12);  color: #f87171; border-color: rgb(239 68 68 / 0.3); }
+.notif-icon.online  { background: rgb(16 185 129 / 0.12); color: #34d399; border-color: rgb(16 185 129 / 0.3); }
+.notif-icon.add     { background: rgb(6 182 210 / 0.12);  color: #22d3ee; border-color: rgb(6 182 210 / 0.3); }
+.notif-icon.remove  { background: rgb(100 116 139 / 0.15); color: #94a3b8; border-color: rgb(100 116 139 / 0.3); }
+.notif-icon.info    { background: rgb(245 158 11 / 0.12);  color: #fbbf24; border-color: rgb(245 158 11 / 0.3); }
+
+.unread-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: #06b6d2;
+  flex-shrink: 0;
+  margin-top: 0.35rem;
+}
+
+/* ----------------------------- Toasts ------------------------------ */
+.toast {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 60;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-left: 3px solid #06b6d2;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 0.4);
+  max-width: 22rem;
+  animation: toastIn 0.25s ease both;
+}
+
+.toast.success { border-left-color: #10b981; }
+.toast.error   { border-left-color: #ef4444; }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------- Latency chart (SVG) ------------------------ */
+.latency-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-empty {
+  color: #64748b;
+  font-size: 0.85rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+/* ---------------- Severity chips (alerts, notifications) ------------- */
+.sev {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.sev-critical { background: rgb(239 68 68 / 0.12);  color: #f87171; border-color: rgb(239 68 68 / 0.35); }
+.sev-warning  { background: rgb(245 158 11 / 0.12); color: #fbbf24; border-color: rgb(245 158 11 / 0.35); }
+.sev-info     { background: rgb(6 182 210 / 0.10);  color: #22d3ee; border-color: rgb(6 182 210 / 0.30); }
+.sev-unread   { background: rgb(148 163 184 / 0.12); color: #cbd5e1; border-color: rgb(148 163 184 / 0.30); }
+
+/* Notification icon colors for the new alert kinds */
+.notif-icon.cpu     { background: rgb(139 92 246 / 0.12);  color: #a78bfa; border-color: rgb(139 92 246 / 0.3); }
+.notif-icon.mem     { background: rgb(56 189 248 / 0.12);  color: #38bdf8; border-color: rgb(56 189 248 / 0.3); }
+.notif-icon.latency { background: rgb(245 158 11 / 0.12);  color: #fbbf24; border-color: rgb(245 158 11 / 0.3); }
+.notif-icon.iface   { background: rgb(239 68 68 / 0.12);    color: #f87171; border-color: rgb(239 68 68 / 0.3); }
+
+/* Toast warning variant */
+.toast.warning { border-left-color: #f59e0b; }
+
+/* ----------------------- Role badges (RBAC) -------------------------- */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+}
+
+.role-admin    { background: rgb(6 182 210 / 0.12);   color: #22d3ee; border-color: rgb(6 182 210 / 0.35); }
+.role-operator { background: rgb(16 185 129 / 0.12);  color: #34d399; border-color: rgb(16 185 129 / 0.35); }
+.role-viewer   { background: rgb(100 116 139 / 0.15); color: #94a3b8; border-color: rgb(100 116 139 / 0.35); }
+
+/* --------------------- Live polling indicator ------------------------ */
+.live-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+.live-dot.on  { background: #34d399; animation: livePulse 1.6s ease-out infinite; }
+.live-dot.off { background: #64748b; }
+
+@keyframes livePulse {
+  0%   { box-shadow: 0 0 0 0 rgb(52 211 153 / 0.55); }
+  70%  { box-shadow: 0 0 0 7px rgb(52 211 153 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0); }
+}
+
+/* ---------------------- Meters / progress bars ----------------------- */
+.meter {
+  display: block;
+  width: 100%;
+  height: 0.375rem;
+  background: #1e293b; /* slate-800 */
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+/* ------------------------ Filter buttons ----------------------------- */
+.filter-btn {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid #334155; /* slate-700 */
+  background: #0f172a;        /* slate-900 */
+  color: #94a3b8;              /* slate-400 */
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+.filter-btn.active {
+  background: rgb(6 182 210 / 0.12);
+  color: #22d3ee;
+  border-color: rgb(6 182 210 / 0.4);
+}
+
+/* --------------------------- Gauges ---------------------------------- */
+.gauge {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ------------------------ Print (reports) -------------------------- */
+@media print {
+  #sidebar, #sidebarOverlay, main > header, .no-print { display: none !important; }
+  main { padding-left: 0 !important; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  main * { background: transparent !important; color: #000000 !important; border-color: #999999 !important; box-shadow: none !important; }
+  .badge-online  { border-color: #16a34a !important; color: #15803d !important; }
+  .badge-offline { border-color: #dc2626 !important; color: #b91c1c !important; }
+}

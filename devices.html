@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Device List · C3 Network Monitor</title>
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="list" class="min-h-screen bg-slate-950 text-slate-200 antialiased">
+
+  <!-- Mobile overlay (shown when the sidebar is open) -->
+  <div id="sidebarOverlay" class="fixed inset-0 z-30 bg-slate-950/70 backdrop-blur-sm hidden lg:hidden"></div>
+
+  <!-- ================= Sidebar ================= -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-slate-900 border-r border-slate-800 flex flex-col">
+    <!-- Brand -->
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-800">
+      <span class="w-10 h-10 shrink-0 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-lg">
+        <i class="fa-solid fa-satellite-dish"></i>
+      </span>
+      <span>
+        <span class="block font-bold text-white leading-tight">C3 NetMonitor</span>
+        <span class="block text-[11px] text-slate-500">Device Monitoring System</span>
+      </span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-gauge-high w-5 text-center"></i> Dashboard
+      </a>
+      <a href="add-device.html" data-requires="manage-devices" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-circle-plus w-5 text-center"></i> Add Device
+      </a>
+      <a href="devices.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+        <i class="fa-solid fa-table-list w-5 text-center"></i> Device List
+      </a>
+      <a href="alerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-triangle-exclamation w-5 text-center"></i> Alerts
+      </a>
+      <a href="reports.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-file-lines w-5 text-center"></i> Reports
+      </a>
+      <a href="users.html" data-requires="manage-users" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-users-gear w-5 text-center"></i> User Management
+      </a>
+    </nav>
+
+    <!-- Sidebar footer -->
+    <div class="px-5 py-4 border-t border-slate-800 text-[11px] text-slate-600 leading-relaxed">
+      <p><span class="text-slate-400 font-semibold">Team C3</span> · University Project</p>
+      <p class="mt-0.5">Frontend-only demo · simulated monitoring</p>
+    </div>
+  </aside>
+
+  <!-- ================= Main ================= -->
+  <main class="lg:pl-64">
+    <header class="sticky top-0 z-20 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+      <div class="flex items-center gap-3 px-4 sm:px-6 py-4">
+        <button id="sidebarToggle" class="lg:hidden w-9 h-9 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors" aria-label="Open navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-white">Device List</h1>
+          <p class="text-xs text-slate-500">All devices registered in this demo</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-4 sm:p-6 space-y-6">
+      <!-- ===== Device list table ===== -->
+      <section class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-slate-800">
+          <div>
+            <h2 class="font-semibold text-white">Registered Devices</h2>
+            <p class="text-xs text-slate-500 mt-0.5"><span id="deviceCount" class="text-cyan-400 font-medium">0 devices</span> · stored in your browser (localStorage)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="resetDemoBtn" type="button" data-requires="manage-devices" class="btn btn-ghost"><i class="fa-solid fa-rotate-left"></i> Reset Demo Data</button>
+            <a href="add-device.html" data-requires="manage-devices" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Device</a>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left min-w-[760px]">
+            <thead class="text-xs uppercase tracking-wider text-slate-400 bg-slate-950/60">
+              <tr>
+                <th class="px-5 py-3 font-semibold">Device Name</th>
+                <th class="px-5 py-3 font-semibold">IP Address</th>
+                <th class="px-5 py-3 font-semibold">Device Type</th>
+                <th class="px-5 py-3 font-semibold">SNMP Community</th>
+                <th class="px-5 py-3 font-semibold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="deviceTableBody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+
+        <p class="px-5 py-3 border-t border-slate-800 text-[11px] text-slate-600">
+          <i class="fa-solid fa-triangle-exclamation mr-1"></i> Deleting a device only removes the demo record from localStorage — nothing leaves your browser.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/monitoring.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

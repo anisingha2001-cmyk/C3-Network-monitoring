@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Device · C3 Network Monitor</title>
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="add" class="min-h-screen bg-slate-950 text-slate-200 antialiased">
+
+  <!-- Mobile overlay (shown when the sidebar is open) -->
+  <div id="sidebarOverlay" class="fixed inset-0 z-30 bg-slate-950/70 backdrop-blur-sm hidden lg:hidden"></div>
+
+  <!-- ================= Sidebar ================= -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-slate-900 border-r border-slate-800 flex flex-col">
+    <!-- Brand -->
+    <div class="flex items-center gap-3 px-5 py-5 border-b border-slate-800">
+      <span class="w-10 h-10 shrink-0 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-lg">
+        <i class="fa-solid fa-satellite-dish"></i>
+      </span>
+      <span>
+        <span class="block font-bold text-white leading-tight">C3 NetMonitor</span>
+        <span class="block text-[11px] text-slate-500">Device Monitoring System</span>
+      </span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-gauge-high w-5 text-center"></i> Dashboard
+      </a>
+      <a href="add-device.html" data-requires="manage-devices" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+        <i class="fa-solid fa-circle-plus w-5 text-center"></i> Add Device
+      </a>
+      <a href="devices.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-table-list w-5 text-center"></i> Device List
+      </a>
+      <a href="alerts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-triangle-exclamation w-5 text-center"></i> Alerts
+      </a>
+      <a href="reports.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-file-lines w-5 text-center"></i> Reports
+      </a>
+      <a href="users.html" data-requires="manage-users" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-users-gear w-5 text-center"></i> User Management
+      </a>
+    </nav>
+
+    <!-- Sidebar footer -->
+    <div class="px-5 py-4 border-t border-slate-800 text-[11px] text-slate-600 leading-relaxed">
+      <p><span class="text-slate-400 font-semibold">Team C3</span> · University Project</p>
+      <p class="mt-0.5">Frontend-only demo · simulated monitoring</p>
+    </div>
+  </aside>
+
+  <!-- ================= Main ================= -->
+  <main class="lg:pl-64">
+    <header class="sticky top-0 z-20 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+      <div class="flex items-center gap-3 px-4 sm:px-6 py-4">
+        <button id="sidebarToggle" class="lg:hidden w-9 h-9 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors" aria-label="Open navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-white">Add Device</h1>
+          <p class="text-xs text-slate-500">Register a new router or switch to monitor</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-4 sm:p-6 space-y-6">
+      <!-- Access denied (shown to viewers — RBAC) -->
+      <div id="accessDenied" class="is-hidden max-w-2xl bg-slate-900 border border-slate-800 rounded-xl p-10 text-center fade-in">
+        <i class="fa-solid fa-lock text-3xl text-amber-400"></i>
+        <h2 class="text-lg font-bold text-white mt-3">Access denied</h2>
+        <p class="text-sm text-slate-500 mt-1">Your role does not allow registering new devices. Sign in as an Administrator or Operator to manage devices.</p>
+        <a href="index.html" class="btn btn-primary mt-5"><i class="fa-solid fa-gauge-high"></i> Back to Dashboard</a>
+      </div>
+
+      <div id="addDeviceWrap" class="max-w-2xl fade-in">
+        <!-- Success banner (hidden until the form is saved) -->
+        <div id="formSuccess" class="hidden mb-5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 px-4 py-3 text-sm font-medium">
+          <i class="fa-solid fa-circle-check mr-2"></i>Device saved successfully! Redirecting to the device list…
+        </div>
+
+        <form id="addDeviceForm" novalidate class="bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-7 space-y-5">
+          <div>
+            <h2 class="font-semibold text-white">Device Information</h2>
+            <p class="text-xs text-slate-500 mt-0.5">All fields are required. Devices are stored locally in your browser (localStorage).</p>
+          </div>
+
+          <!-- Device name -->
+          <div>
+            <label for="deviceName" class="block text-sm font-medium text-slate-300 mb-1.5">Device Name <span class="text-red-400">*</span></label>
+            <input id="deviceName" type="text" class="input" placeholder="e.g. Core Router 03" autocomplete="off" />
+            <p class="error-msg" data-error-for="deviceName"></p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <!-- IP address -->
+            <div>
+              <label for="deviceIp" class="block text-sm font-medium text-slate-300 mb-1.5">IP Address <span class="text-red-400">*</span></label>
+              <input id="deviceIp" type="text" class="input" placeholder="192.168.10.1" autocomplete="off" inputmode="decimal" />
+              <p class="error-msg" data-error-for="deviceIp"></p>
+            </div>
+            <!-- Device type -->
+            <div>
+              <label for="deviceType" class="block text-sm font-medium text-slate-300 mb-1.5">Device Type <span class="text-red-400">*</span></label>
+              <select id="deviceType" class="input">
+                <option value="">— Select type —</option>
+                <option value="Router">Router</option>
+                <option value="Switch">Switch</option>
+              </select>
+              <p class="error-msg" data-error-for="deviceType"></p>
+            </div>
+          </div>
+
+          <!-- SNMP community -->
+          <div>
+            <label for="snmpCommunity" class="block text-sm font-medium text-slate-300 mb-1.5">SNMP Community String <span class="text-red-400">*</span></label>
+            <input id="snmpCommunity" type="text" class="input" placeholder="public" autocomplete="off" />
+            <p class="error-msg" data-error-for="snmpCommunity"></p>
+            <p class="text-[11px] text-slate-500 mt-1.5"><i class="fa-solid fa-circle-info mr-1"></i>Demo only — no real SNMP connection is made.</p>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-wrap items-center gap-3 pt-5 border-t border-slate-800">
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Device</button>
+            <button type="reset" class="btn btn-ghost">Clear Form</button>
+            <a href="devices.html" class="ml-auto text-sm text-slate-400 hover:text-cyan-400 transition-colors">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/monitoring.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
